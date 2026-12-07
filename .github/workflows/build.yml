@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q GoWLauncher.zip
+      - run: sed -i 's/dataDir/gameDir/g' GoWLauncher/app/src/main/java/com/launcher/gow/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
